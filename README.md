@@ -29,6 +29,36 @@ Dedicated test project covering unit tests and Android instrumentation tests for
 | `MarkAsReadBarTest` | `MarkAsReadBar` Compose component: click callback returns the correct `MarkAsReadConditions` |
 | `SearchBarTest` | `SearchBar` Compose component: placeholder display, input value, text input callback, and close button |
 
+### E2E Tests (`uiautomator2/`)
+
+Python + uiautomator2 end-to-end tests that run against a real device or emulator.
+
+| Test class | Coverage |
+|---|---|
+| `TestStartupPage` | Welcome screen → Agree → enter main screen |
+| `TestFeedsPage` | Main screen elements, filter bar switching (All / Unread / Starred) |
+| `TestSettingsNavigation` | Navigate to settings, verify options, navigate back |
+| `TestUserFlow` | Full user flow: agree → switch filters → open settings → return |
+
+### Monkey Stress Test (`uiautomator2/monkey_test.py`)
+
+Injects 5000 random UI events via `adb shell monkey` and automatically detects ANR and crash signals.
+
+```shell
+python uiautomator2/monkey_test.py
+python uiautomator2/monkey_test.py --events 10000
+```
+
+### APK Static Analysis (`test/androguard_analysis_readyou.py`)
+
+Androguard-based permission and component analysis for the ReadYou APK.
+
+```shell
+pip install androguard
+python test/androguard_analysis_readyou.py
+python test/androguard_analysis_readyou.py --apk /path/to/app.apks
+```
+
 ## Running Tests
 
 ```shell
@@ -40,6 +70,13 @@ Dedicated test project covering unit tests and Android instrumentation tests for
 
 # All tests
 ./gradlew test connectedAndroidTest
+
+# E2E tests (device required)
+pip install -r uiautomator2/requirements.txt
+pytest uiautomator2/test_readyou.py
+
+# Monkey stress test (device required)
+python uiautomator2/monkey_test.py
 ```
 
 ## License
